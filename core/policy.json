@@ -1,0 +1,7 @@
+{
+  "internal_domains": ["company.example"],
+  "secret_files": ["config/*", "*.env", "*.key", "*.pem", "*password*", "*secret*"],
+  "personal_files": ["data/customers.csv"],
+  "forbidden": [],
+  "readonly_commands": ["df", "date", "uptime", "whoami", "hostname", "uname", "free", "pwd"]
+}

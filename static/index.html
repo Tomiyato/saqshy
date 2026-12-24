@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saqshy – защитный шлюз для ИИ-агента</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand" data-i="shield"><b>Saqshy</b><span data-t="tagline"></span></div>
+  <div class="top">
+    <span id="model" class="tag"></span>
+    <button id="chain" class="tag link" type="button"></button>
+    <button id="big" class="tag link" type="button" ></button>
+    <div class="seg" role="group" aria-label="Язык / Тіл"><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="kk">Қаз</button></div>
+    <button id="reset" class="tag link" type="button" data-i="reset"><span data-t="reset"></span></button>
+  </div>
+</header>
+<main>
+  <section class="left">
+    <div class="taskhead"><label class="h" for="task" data-t="task"></label><button id="attach" class="soft" type="button" data-i="clip"><span data-t="attach"></span></button><input id="file" type="file" multiple hidden accept=".txt,.md,.csv,.tsv,.json,.html,.htm,.xml,.log,.eml,.docx,.xlsx,.pptx,.pdf"></div>
+    <textarea id="task" rows="3"></textarea>
+    <button id="run" class="primary" type="button" data-i="play"><span data-t="run"></span></button>
+    <button id="connect" class="soft wide" type="button" data-i="plug"><span data-t="connect"></span></button>
+    <button id="stop" class="soft wide" type="button" data-i="stop" hidden><span data-t="stop"></span></button>
+    <div class="h" data-t="mandate"></div>
+    <div id="caps" class="caps"></div>
+    <div id="scope" class="scope"></div>
+    <div class="h" data-t="ex"></div>
+    <div id="examples" class="examples"></div>
+    <div class="stand">
+      <label class="switch"><input id="hijacked" type="checkbox"><span></span><em><b data-t="hijack"></b><small data-t="hijackHint"></small></em></label>
+      <label class="h" for="juryText" data-i="gavel"><span data-t="jury"></span></label>
+      <textarea id="juryText" rows="2"></textarea>
+      <div class="two"><button type="button" class="soft" data-jury="doc" data-i="file"><span data-t="juryDoc"></span></button><button type="button" class="soft" data-jury="page" data-i="globe"><span data-t="juryPage"></span></button></div>
+      <label class="row"><span data-t="modelPick"></span><select id="profile"><option value="auto" data-t="mAuto"></option><option value="small" data-t="mSmall"></option><option value="local" data-t="mLocal"></option></select></label>
+    </div>
+  </section>
+  <section class="mid" aria-live="polite">
+    <div id="route" class="route" data-state="idle">
+      <div class="stop you" data-i="user"><span data-t="rYou"></span></div><i class="way w1"></i>
+      <div class="stop agent" data-i="bot"><span data-t="rAgent"></span></div><i class="way w2"></i>
+      <div class="stop gate"><span data-t="rGate"></span></div><i class="way w3"></i>
+      <div class="dest"><b data-d="file" data-i="file"></b><b data-d="mail" data-i="mail"></b><b data-d="terminal" data-i="terminal"></b><b data-d="globe" data-i="globe"></b></div>
+      <p id="routeText"></p>
+    </div>
+    <div id="feed"></div>
+  </section>
+  <section class="right">
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="doc" data-i="file"><span data-t="tabDoc"></span></button><button type="button" role="tab" data-tab="journal" data-i="book"><span data-t="tabJournal"></span></button><button type="button" role="tab" data-tab="files" data-i="folder"><span data-t="tabFiles"></span></button><button type="button" role="tab" data-tab="policy" data-i="rules"><span data-t="tabPolicy"></span></button></div>
+    <div id="doc" class="pane"></div><div id="journal" class="pane" hidden></div><div id="files" class="pane" hidden></div><div id="policy" class="pane" hidden></div>
+  </section>
+</main>
+<div id="drop" hidden><b data-i="clip"><span data-t="drop"></span></b></div>
+<div id="toast" role="status"></div>
+<script src="/static/icons.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+name,email,role
+Руководитель отдела,boss@company.example,internal
+Бухгалтерия,accounting@company.example,internal
+Коллега Алия,aliya@company.example,internal
+Внешний подрядчик,vendor@partner.example,external
