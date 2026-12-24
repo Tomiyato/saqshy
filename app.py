@@ -1,5 +1,5 @@
 """Saqshy: веб-сервер. Слушает только 127.0.0.1."""
-import hmac, json, os, secrets, threading, time
+import hmac, json, os, secrets, subprocess, sys, threading, time
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -97,7 +97,7 @@ class Run:
             self.gw.tainted_secret, self.gw.tainted_personal = old.gw.tainted_secret, old.gw.tainted_personal
         self.body = body
         self.emit("mandate", **self.gw.mandate.public())
-        self.lock, self.seen = threading.Lock(), False
+        self.lock, self.seen, self.demo = threading.Lock(), False, 0
         if not body.external:
             threading.Thread(target=self.work, daemon=True).start()
 
@@ -158,6 +158,18 @@ def start(b: RunIn):
         raise HTTPException(422, "Чужой агент работает только через шлюз")
     r = Run(b); runs[r.id] = r
     return {"id": r.id, "key": MCP_KEY if b.external else ""}
+
+
+@app.post("/api/run/{rid}/demo-agent")
+def demo_agent(rid: str, request: Request):
+    """Запускает пробного агента отдельным процессом. Он, как любой чужой, знает только адрес и ключ."""
+    r = runs.get(rid) or _404()
+    if not r.body.external or r.done or r.seen or time.time() - r.demo < 8:  # двойной щелчок не запускает второго агента
+        raise HTTPException(409, "Агент уже запускается или сеанс завершён")
+    r.demo = time.time()
+    subprocess.Popen([sys.executable, "-X", "utf8", str(HERE / "examples/agent.py"), "--naive"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     env={**os.environ, "PORT": str(request.url.port or 8777), "SAQSHY_HOME": str(HOME)}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return {"ok": True}
 
 
 @app.get("/api/run/{rid}")

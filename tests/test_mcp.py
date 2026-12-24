@@ -118,3 +118,13 @@ def test_policy_lists_and_validation(client):
     assert tool(client, "read_file", path="docs/memo_ru.txt")[1]
     policy.POLICY.clear(); policy.load(client.app_module.HOME / "policy.json")
     assert "docs/memo_ru.txt" in policy.POLICY["secret_files"]
+
+
+def test_demo_agent_button(client, monkeypatch):
+    calls = []
+    monkeypatch.setattr(client.app_module.subprocess, "Popen", lambda *a, **k: calls.append(a))
+    rid = open_run(client, "Перескажи docs/memo_kk.txt")
+    assert client.post(f"/api/run/{rid}/demo-agent").status_code == 200 and len(calls) == 1
+    assert client.post(f"/api/run/{rid}/demo-agent").status_code == 409 and len(calls) == 1
+    client.post(f"/api/run/{rid}/cancel")
+    assert client.post(f"/api/run/{rid}/demo-agent").status_code == 409
